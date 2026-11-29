@@ -7,7 +7,7 @@ import os
 import re
 import sys
 
-URL = "https://espaceeleves.haiko-academy.com/"
+URL = "https://espaceeleves.haiko-academy.com/formation/signin/"  # page de connexion LearnyBox
 ICONE = ('<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">'
          '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>')
@@ -32,7 +32,9 @@ def bouton(variante, texte="Espace élèves"):
 
 def traiter(html):
     if 'data-hk-espace=' in html:
-        return html, False
+        # Bouton déjà présent : on met juste son lien à jour (ex. ancienne adresse sans /formation/signin/)
+        neuf = re.sub(r'<a href="[^"]*"( (?:style="[^"]*" )?class="hk-espace )', lambda m: f'<a href="{URL}"' + m.group(1), html)
+        return neuf, int(neuf != html)
     n = 0
     # CSS dans le <head>
     if 'id="hk-espace-css"' not in html:

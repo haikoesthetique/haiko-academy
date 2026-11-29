@@ -12,7 +12,7 @@ automatiquement remis en place lors de la publication suivante :
 
 ## Bouton « Espace élèves »
 
-`espace_eleves.py` ajoute le bouton rose « Espace élèves » (lien vers https://espaceeleves.haiko-academy.com/)
+`espace_eleves.py` ajoute le bouton rose « Espace élèves » (lien vers la page de connexion https://espaceeleves.haiko-academy.com/formation/signin/)
 dans le header (ordinateur et mobile), le menu mobile et le pied de page de toutes les pages.
 Il est sans effet si le bouton est déjà présent. À relancer après une mise à jour du site (Claude Design)
 ou après `generer_blog.py` :
